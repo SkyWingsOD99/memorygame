@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <
+    <title>Jogo da Memória</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Jogo da Memória</h1>
+        <p class="subtitulo">Encontre todos os pares de cartas!</p>
+
+        <!-- Menu inicial: o jogador escolhe a dificuldade antes de começar. -->
+        <section id="menu-inicial" class="painel">
+            <h2>Escolha a dificuldade</h2>
+            <label for="dificuldade">Nível:</label>
+            <select id="dificuldade">
+                <option value="facil">Fácil — 3 x 4 (12 cartas)</option>
+                <option value="medio" selected>Médio — 4 x 4 (16 cartas)</option>
+                <option value="dificil">Difícil — 4 x 6 (24 cartas)</option>
+            </select>
+            <button id="iniciar" class="botao-principal" type="button">Começar jogo</button>
+        </section>
+
+        <!-- Área da partida; começa escondida e aparece depois de iniciar o jogo. -->
+        <section id="area-jogo" hidden>
+            <div class="info">
+                <p>Tentativas: <span id="tentativas">0</span></p>
+                <p>Pares: <span id="pares">0</span>/<span id="total-pares">8</span></p>
+                <p>Tempo: <span id="tempo">00:00</span></p>
+            </div>
+
+            <!-- Mostra em qual dificuldade o jogador está. -->
+            <p id="nivel-atual" class="nivel-atual"></p>
+
+            <!-- O JavaScript cria as cartas dentro deste tabuleiro. -->
+            <div id="tabuleiro" aria-label="Tabuleiro do jogo da memória"></div>
+
+            <!-- Controles disponíveis durante a partida. -->
+            <div class="acoes-jogo">
+                <button id="reiniciar" class="botao-secundario" type="button">Reiniciar partida</button>
+                <button id="trocar-dificuldade" class="botao-secundario" type="button">Escolher dificuldade</button>
+            </div>
+        </section>
+
+        <!-- Tela de conclusão; aparece quando todos os pares são encontrados. -->
+        <section id="tela-vitoria" class="painel" hidden>
+            <h2>🎉 Parabéns!</h2>
+            <p>Você encontrou todos os pares!</p>
+            <p id="resumo-partida"></p>
+            <div class="acoes-vitoria">
+                <button id="jogar-novamente" class="botao-principal" type="button">Jogar novamente</button>
+                <button id="nova-dificuldade" class="botao-secundario" type="button">Escolher outra dificuldade</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

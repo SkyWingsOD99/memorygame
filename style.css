@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: Arial, sans-serif;
+    background: #202434;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Limita a largura do conteúdo e centraliza o jogo */
+.container {
+    width: 100%;
+    max-width: 760px;
+}
+
+h1 {
+    margin: 0 0 8px;
+}
+
+.subtitulo {
+    margin: 0 0 25px;
+    color: #d5d9e8;
+}
+
+/* Painéis usados no menu inicial e na tela de vitória */
+.painel {
+    width: min(100%, 420px);
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 14px;
+    background: #2b3145;
+}
+
+/* Rótulo e seletor de dificuldade */
+#dificuldade {
+    display: block;
+    width: 100%;
+    margin: 10px 0 20px;
+    padding: 12px;
+    border: 1px solid #818bad;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #202434;
+    font-size: 16px;
+}
+
+/* Estilo compartilhado pelos botões */
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f4d35e;
+    outline-offset: 3px;
+}
+
+/* Botão principal usado para iniciar ou repetir o jogo */
+.botao-principal {
+    background: #627cf5;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Botões secundários usados nas ações da partida */
+.botao-secundario {
+    background: #48516d;
+    color: #ffffff;
+}
+
+/* Indicadores de tentativas, pares e tempo */
+.info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin: 18px 0 8px;
+}
+
+.info p {
+    margin: 5px 0;
+    font-size: 18px;
+}
+
+/* Texto que informa o nível selecionado */
+.nivel-atual {
+    margin: 8px 0 18px;
+    color: #cbd3ff;
+}
+
+/* O JavaScript define --colunas de acordo com a dificuldade:
+   Fácil = 4 colunas, médio = 4 colunas, difícil = 6 colunas
+   As cartas se ajustam sem ultrapassar o limite */
+#tabuleiro {
+    --colunas: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 100px));
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Carta fechada: a altura é calculada automaticamente a partir da largura */
+.carta {
+    width: 100%;
+    max-width: 100px;
+    aspect-ratio: 10 / 11;
+    padding: 0;
+    background: #627cf5;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: clamp(22px, 5vw, 35px);
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.carta:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+/* Aparência da carta enquanto de frente */
+.carta.revelada {
+    background: #ffffff;
+    color: #202434;
+}
+
+/* Aparência das cartas que formam um par */
+.carta.combinada {
+    background: #42bd83;
+    color: #10251b;
+    cursor: default;
+}
+
+.carta.combinada:hover {
+    transform: none;
+}
+
+/* Agrupa os botões abaixo do tabuleiro */
+.acoes-jogo,
+.acoes-vitoria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+/* Mantém a mensagem de vitória legível */
+#tela-vitoria h2 {
+    color: #42bd83;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 520px) {
+    body {
+        padding: 24px 10px;
+    }
+
+    #tabuleiro {
+        gap: 7px;
+    }
+
+    .info {
+        gap: 8px 16px;
+    }
+
+    .info p {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 11px 13px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
